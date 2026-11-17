@@ -16,7 +16,7 @@ export const createTransactionRoute: FastifyPluginAsyncZod<{ em: SqlEntityManage
       },
     },
   }, async (request) => {
-    const userId = (request.user as any).sub;
+    const userId = request.user.sub;
     return await transactionsService.create(userId, request.body);
   });
 };

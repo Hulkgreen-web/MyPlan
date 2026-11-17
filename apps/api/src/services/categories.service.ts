@@ -1,4 +1,4 @@
-import { SqlEntityManager } from '@mikro-orm/postgresql';
+import { SqlEntityManager, QueryOrder } from '@mikro-orm/postgresql';
 import { CreateCategory, UpdateCategory, CategoryResponse } from 'shared';
 import { Category } from '../entities/Category.js';
 
@@ -13,8 +13,8 @@ export class CategoriesService {
       Category,
       {},
       {
-        populate: ['transactions'] as any,
-        orderBy: { name: 'ASC' } as any,
+        populate: ['transactions'] as const,
+        orderBy: { name: QueryOrder.ASC },
       }
     );
 
@@ -28,7 +28,7 @@ export class CategoriesService {
     const category = await this.em.findOneOrFail(
       Category,
       id,
-      { populate: ['transactions'] as any }
+      { populate: ['transactions'] as const }
     );
 
     return this.mapToResponse(category);
@@ -40,9 +40,9 @@ export class CategoriesService {
   async create(data: CreateCategory): Promise<CategoryResponse> {
     const existing = await this.em.findOne(Category, { name: data.name });
     if (existing) {
-      const error = new Error(`Category with name "${data.name}" already exists`);
-      (error as any).statusCode = 400;
-      throw error;
+      throw Object.assign(new Error(`Category with name "${data.name}" already exists`), {
+        statusCode: 400,
+      });
     }
 
     const category = new Category(data.name, data.estimatedAmount);
@@ -60,15 +60,15 @@ export class CategoriesService {
     const category = await this.em.findOneOrFail(
       Category,
       id,
-      { populate: ['transactions'] as any }
+      { populate: ['transactions'] as const }
     );
 
     if (data.name && data.name !== category.name) {
       const existing = await this.em.findOne(Category, { name: data.name });
       if (existing) {
-        const error = new Error(`Category with name "${data.name}" already exists`);
-        (error as any).statusCode = 400;
-        throw error;
+        throw Object.assign(new Error(`Category with name "${data.name}" already exists`), {
+          statusCode: 400,
+        });
       }
     }
 
@@ -92,7 +92,9 @@ export class CategoriesService {
    */
   private mapToResponse(category: Category): CategoryResponse {
     const transactionIds = Array.isArray(category.transactions)
-      ? category.transactions.map((t: any) => (typeof t === 'string' ? t : t.id))
+      ? (category.transactions as unknown as Array<{ id: string } | string>).map((t) =>
+          typeof t === 'string' ? t : t.id
+        )
       : category.transactions?.isInitialized?.()
       ? category.transactions.getItems().map((t) => t.id)
       : [];

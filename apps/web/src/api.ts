@@ -13,7 +13,7 @@ export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
     ...options.headers,
   };
 
-  let response = await fetch(`${API_URL}${endpoint}`, {
+  const response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers,
     credentials: 'include', // Important pour envoyer/recevoir les cookies (Refresh Token)

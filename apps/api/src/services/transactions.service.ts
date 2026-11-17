@@ -1,4 +1,4 @@
-import { SqlEntityManager } from '@mikro-orm/postgresql';
+import { SqlEntityManager, QueryOrder } from '@mikro-orm/postgresql';
 import { Transaction } from '../entities/Transaction.js';
 import { User } from '../entities/User.js';
 import { Category } from '../entities/Category.js';
@@ -15,8 +15,8 @@ export class TransactionsService {
       Transaction,
       { user: userId },
       {
-        orderBy: { transactionDate: 'DESC' } as any,
-        populate: ['category'] as any,
+        orderBy: { transactionDate: QueryOrder.DESC },
+        populate: ['category'] as const,
       }
     );
 
@@ -30,7 +30,7 @@ export class TransactionsService {
     const transaction = await this.em.findOneOrFail(
       Transaction,
       { id, user: userId },
-      { populate: ['category'] as any }
+      { populate: ['category'] as const }
     );
 
     return this.mapToResponse(transaction);
@@ -65,7 +65,7 @@ export class TransactionsService {
     const transaction = await this.em.findOneOrFail(
       Transaction,
       { id, user: userId },
-      { populate: ['category'] as any }
+      { populate: ['category'] as const }
     );
 
     if (data.category) {

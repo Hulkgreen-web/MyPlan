@@ -67,9 +67,10 @@ export function useCreateTransactionModal({
       resetForm();
       onSuccess?.(created);
       onClose();
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : '';
       setError(
-        err.message ||
+        message ||
           (isEn ? 'Failed to create transaction' : 'Échec de la création de la transaction')
       );
     } finally {

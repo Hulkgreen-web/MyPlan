@@ -142,7 +142,7 @@ describe('Auth Routes', () => {
         });
 
         it('should return 401 if refresh token is invalid (not found in database)', async () => {
-            mockEm.findOne.mockImplementation(async (entity: any, filter: any) => {
+            mockEm.findOne.mockImplementation(async (_entity: any, _filter: any) => {
                 return null;
             });
 

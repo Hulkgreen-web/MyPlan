@@ -3,7 +3,7 @@ import { TransactionMock, mockTransactionList } from './transactionsMock.js';
 import { mockUserList, UserMock } from './usersMock.js';
 import { CategoryMock, mockCategoryList } from './categoriesMock.js';
 import { Category } from '../../src/entities/Category.js';
-import { BudgetMock, mockBudgetList } from './budgetsMock.js';
+import { mockBudgetList } from './budgetsMock.js';
 import { Budget } from '../../src/entities/Budget.js';
 
 export const createMockEntityManager = (
@@ -12,7 +12,7 @@ export const createMockEntityManager = (
     categoryMocks: CategoryMock[] = mockCategoryList
 ) => {
     let dbStore = [...initialData];
-    let userStore = [...userMocks];
+    const userStore = [...userMocks];
     let categoryStore = [...categoryMocks];
     let budgetStore = [...mockBudgetList];
 

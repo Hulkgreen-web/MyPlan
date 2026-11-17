@@ -14,12 +14,12 @@ export const meRoute: FastifyPluginAsyncZod<{ em: SqlEntityManager }> = async (f
   }, async (request, reply) => {
     try {
       await request.jwtVerify();
-      const user = await em.findOne(User, { id: (request.user as any).sub });
+      const user = await em.findOne(User, { id: request.user.sub });
       if (!user) {
         return reply.status(401).send({ message: 'Unauthorized' });
       }
       return reply.status(200).send({ user });
-    } catch (err) {
+    } catch {
       return reply.status(401).send({ message: 'Unauthorized' });
     }
   });

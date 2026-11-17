@@ -14,7 +14,7 @@ export const listCategoriesRoute: FastifyPluginAsyncZod<{ em: SqlEntityManager }
                 401: MessageResponseSchema,
             },
         },
-    }, async (request) => {
+    }, async () => {
         return await categoriesService.findAll();
     });
 }
