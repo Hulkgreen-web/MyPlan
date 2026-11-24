@@ -1,4 +1,5 @@
 import { TransactionType } from 'shared';
+import { CategoryName } from '@domain/categories/value-objects/index.ts';
 import {
   TransactionId,
   TransactionName,
@@ -12,6 +13,7 @@ export interface CreateTransactionParams {
   amount: number;
   transactionDate: Date;
   type: TransactionType;
+  categoryId: string;
 }
 
 export class Transaction {
@@ -20,7 +22,8 @@ export class Transaction {
     private readonly _name: TransactionName,
     private readonly _amount: TransactionAmount,
     private readonly _transactionDate: TransactionDate,
-    private readonly _type: TransactionTypeVO
+    private readonly _type: TransactionTypeVO,
+    private readonly _category: CategoryName
   ) {
     Object.freeze(this);
   }
@@ -46,6 +49,10 @@ export class Transaction {
     return this._type.value;
   }
 
+  get category(): string {
+    return this._category.value;
+  }
+
   // Rich Value Object accessors
   get idVO(): TransactionId {
     return this._id;
@@ -67,6 +74,10 @@ export class Transaction {
     return this._type;
   }
 
+  get categoryVO(): CategoryName {
+    return this._category;
+  }
+
   isIncome(): boolean {
     return this._type.isIncome();
   }
@@ -82,13 +93,15 @@ export class Transaction {
     amount: number;
     transactionDate: Date | string;
     type: TransactionType | string;
+    category: string;
   }): Transaction {
     return new Transaction(
       new TransactionId(props.id),
       new TransactionName(props.name),
       new TransactionAmount(props.amount),
       new TransactionDate(props.transactionDate),
-      new TransactionTypeVO(props.type)
+      new TransactionTypeVO(props.type),
+      new CategoryName(props.category)
     );
   }
 }

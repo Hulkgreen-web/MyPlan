@@ -6,6 +6,7 @@
   "nav": {
     "home": "Accueil",
     "transactions": "Transactions",
+    "categories": "Catégories",
     "savings": "Épargne",
     "profile": "Profil"
   },
@@ -23,12 +24,23 @@
     "label_name": "Description",
     "label_amount": "Montant (€)",
     "label_date": "Date",
+    "label_category": "Catégorie",
+    "select_category": "Sélectionner une catégorie",
     "submit_create": "Créer",
     "no_transactions": "Aucune transaction pour le moment.",
     "filter_all": "Toutes",
     "filter_income": "Revenus",
     "filter_expense": "Dépenses",
     "total": "Total : {{count}} transaction(s)"
+  },
+  "categories": {
+    "title": "Catégories",
+    "create_title": "Nouvelle catégorie",
+    "new": "Nouvelle catégorie",
+    "label_name": "Nom",
+    "label_estimated_amount": "Montant estimé (€)",
+    "submit_create": "Créer",
+    "no_categories": "Aucune catégorie pour le moment."
   },
   "savings": {
     "coming_soon": "Bientôt disponible !",

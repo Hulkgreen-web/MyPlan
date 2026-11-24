@@ -6,6 +6,7 @@
   "nav": {
     "home": "Home",
     "transactions": "Transactions",
+    "categories": "Categories",
     "savings": "Savings",
     "profile": "Profile"
   },
@@ -23,12 +24,23 @@
     "label_name": "Description",
     "label_amount": "Amount (€)",
     "label_date": "Date",
+    "label_category": "Category",
+    "select_category": "Select a category",
     "submit_create": "Create",
     "no_transactions": "No transactions yet.",
     "filter_all": "All",
     "filter_income": "Income",
     "filter_expense": "Expenses",
     "total": "Total: {{count}} transaction(s)"
+  },
+  "categories": {
+    "title": "Categories",
+    "create_title": "New Category",
+    "new": "New category",
+    "label_name": "Name",
+    "label_estimated_amount": "Estimated budget (€)",
+    "submit_create": "Create",
+    "no_categories": "No categories yet."
   },
   "savings": {
     "coming_soon": "Coming soon!",
