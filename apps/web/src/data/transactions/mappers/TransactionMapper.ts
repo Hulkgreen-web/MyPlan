@@ -9,6 +9,7 @@ export class TransactionMapper {
       amount: Number(dto.amount),
       transactionDate: dto.transactionDate,
       type: dto.type,
+      category: dto.category,
     });
   }
 
@@ -18,6 +19,7 @@ export class TransactionMapper {
       amount: domain.amount,
       transactionDate: domain.transactionDate,
       type: domain.type,
+      category: domain.categoryId,
     };
   }
 }

@@ -9,9 +9,7 @@ export class BudgetsService {
         const budget = await this.em.findOne(Budget, { user: userId });
 
         if (!budget) {
-            const error = new Error('Budget not found');
-            (error as any).statusCode = 404;
-            throw error;
+            throw Object.assign(new Error('Budget not found'), { statusCode: 404 });
         }
 
         return this.mapToResponse(budget);
@@ -21,9 +19,7 @@ export class BudgetsService {
         const budget = await this.em.findOne(Budget, { user: userId });
 
         if (!budget) {
-            const error = new Error('Budget not found');
-            (error as any).statusCode = 404;
-            throw error;
+            throw Object.assign(new Error('Budget not found'), { statusCode: 404 });
         }
 
         const newAmount = budget.amount + data.amount;
@@ -39,9 +35,7 @@ export class BudgetsService {
         const budget = await this.em.findOne(Budget, { user: userId });
 
         if (!budget) {
-            const error = new Error('Budget not found');
-            (error as any).statusCode = 404;
-            throw error;
+            throw Object.assign(new Error('Budget not found'), { statusCode: 404 });
         }
 
         const newAmount = budget.amount - data.amount;
@@ -57,9 +51,7 @@ export class BudgetsService {
         const budget = await this.em.findOne(Budget, { user: userId });
 
         if (!budget) {
-            const error = new Error('Budget not found');
-            (error as any).statusCode = 404;
-            throw error;
+            throw Object.assign(new Error('Budget not found'), { statusCode: 404 });
         }
 
         const newAmount = 0

@@ -9,7 +9,7 @@ export const transactionRoutes: FastifyPluginAsyncZod<{ em: SqlEntityManager }> 
   fastify.addHook('preHandler', async (request, reply) => {
     try {
       await request.jwtVerify();
-    } catch (err) {
+    } catch {
       reply.status(401).send({ message: 'Unauthorized' });
     }
   });

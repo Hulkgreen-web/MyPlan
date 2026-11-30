@@ -21,6 +21,10 @@ export const CreateTransactionModal: React.FC<CreateTransactionModalProps> = (pr
     setType,
     date,
     setDate,
+    categoryId,
+    setCategoryId,
+    categories,
+    isLoadingCategories,
     isSubmitting,
     error,
     handleSubmit,
@@ -127,13 +131,39 @@ export const CreateTransactionModal: React.FC<CreateTransactionModalProps> = (pr
             />
           </div>
 
+          <div className="form-control w-full">
+            <label className="label">
+              <span className="label-text font-medium">
+                {t('transactions.label_category', { defaultValue: isEn ? 'Category' : 'Catégorie' })}
+              </span>
+            </label>
+            <select
+              required
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
+              disabled={isLoadingCategories}
+              className="select select-bordered w-full"
+            >
+              <option value="" disabled>
+                {t('transactions.select_category', {
+                  defaultValue: isEn ? 'Select a category' : 'Sélectionner une catégorie',
+                })}
+              </option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <div className="modal-action">
             <button type="button" onClick={handleClose} className="btn btn-ghost">
               {t('common.cancel', { defaultValue: isEn ? 'Cancel' : 'Annuler' })}
             </button>
             <button
               type="submit"
-              disabled={isSubmitting || !name.trim() || !amount}
+              disabled={isSubmitting || !name.trim() || !amount || !categoryId}
               className="btn btn-primary"
             >
               {isSubmitting && <span className="loading loading-spinner loading-xs"></span>}

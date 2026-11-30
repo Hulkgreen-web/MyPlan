@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { SqlEntityManager } from '@mikro-orm/postgresql';
-import { Transaction } from '../../entities/Transaction.js';
 import { UpdateTransactionSchema, TransactionResponseSchema, MessageResponseSchema } from 'shared';
 import { TransactionsService } from '../../services/transactions.service.js';
 
@@ -20,7 +19,7 @@ export const updateTransactionRoute: FastifyPluginAsyncZod<{ em: SqlEntityManage
       },
     },
   }, async (request) => {
-    const userId = (request.user as any).sub;
+    const userId = request.user.sub;
     const { id } = request.params;
     return await transactionsService.update(userId, id, request.body);
    

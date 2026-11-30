@@ -17,8 +17,8 @@ export function useTransactions() {
     try {
       const data = await getTransactionsUseCase.execute();
       setTransactions(data);
-    } catch (err: any) {
-      setError(err.message || 'Failed to load transactions');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load transactions');
     } finally {
       setIsLoading(false);
     }

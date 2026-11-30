@@ -5,8 +5,9 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
-    "lint": {
-      "dependsOn": ["^lint"]
+    "lint": {},
+    "lint:fix": {
+      "cache": false
     },
     "dev": {
       "cache": false,

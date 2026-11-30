@@ -7,6 +7,7 @@ import fastifySwagger from '@fastify/swagger';
 import fastifySwaggerUi from '@fastify/swagger-ui';
 import { MikroORM, SqlEntityManager } from '@mikro-orm/postgresql';
 import { serializerCompiler, validatorCompiler, ZodTypeProvider } from 'fastify-type-provider-zod';
+import { ZodError } from 'zod';
 import config from './mikro-orm.config.js';
 import { swaggerOptions, swaggerUiOptions } from './config/swagger.config.js';
 import { authRoutes } from './routes/auth/index.js';
@@ -46,23 +47,25 @@ export const buildApp = async (orm?: MikroORM): Promise<FastifyInstance> => {
   await fastify.register(fastifySwagger, swaggerOptions);
   await fastify.register(fastifySwaggerUi, swaggerUiOptions);
 
-  fastify.setErrorHandler((error, request, reply) => {
-    if (error.constructor.name === 'ZodError') {
+  fastify.setErrorHandler((error, _request, reply) => {
+    if (error instanceof ZodError || error.constructor.name === 'ZodError') {
+      const zodErr = error as unknown as ZodError;
       return reply.status(400).send({
         message: 'Validation error',
-        errors: (error as any).errors,
+        errors: zodErr.errors,
       });
     }
-    if ((error as any).validation) {
+    if (error.validation) {
+      const val = error.validation as unknown as { errors?: unknown };
       return reply.status(400).send({
         message: 'Validation error',
-        errors: (error as any).validation?.errors || (error as any).validation,
+        errors: val.errors || error.validation,
       });
     }
     if (error.statusCode && error.statusCode >= 400 && error.statusCode < 500) {
       return reply.status(error.statusCode).send({ message: error.message });
     }
-    if ((error as any).name === 'NotFoundError') {
+    if (error.name === 'NotFoundError') {
       return reply.status(404).send({ message: error.message });
     }
     fastify.log.error(error);

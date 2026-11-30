@@ -16,7 +16,7 @@ export const resetBudgetRoute: FastifyPluginAsyncZod<{ em : SqlEntityManager }> 
             },
         },
     }, async (request) => {
-        const userId = (request.user as any).sub;
+        const userId = request.user.sub;
         return await budgetsService.resetBudget(userId);
     });
 }

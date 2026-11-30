@@ -16,8 +16,8 @@ export function useLoginForm() {
     try {
       await login({ email, password });
       navigate('/');
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
     }
   };
 
@@ -46,8 +46,8 @@ export function useRegisterForm() {
     try {
       await register({ email, password, name });
       navigate('/login');
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
     }
   };
 

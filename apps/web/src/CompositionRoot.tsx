@@ -4,6 +4,11 @@ import { TransactionRepository } from '@data/transactions/repositories/Transacti
 import { GetTransactionsUseCase } from '@domain/transactions/usecases/get-transactions.usecase.ts';
 import { CreateTransactionUseCase } from '@domain/transactions/usecases/create-transaction.usecase.ts';
 
+import { CategoryApi } from '@data/categories/api/CategoryApi.ts';
+import { CategoryRepository } from '@data/categories/repositories/CategoryRepository.ts';
+import { GetCategoryUseCase } from '@domain/categories/usecases/get-category.usecase.ts';
+import { CreateCategoryUseCase } from '@domain/categories/usecases/create-category.usecase.ts';
+
 import { AuthApi } from '@data/auth/api/AuthApi.ts';
 import { AuthRepository } from '@data/auth/repositories/AuthRepository.ts';
 import { LoginUseCase } from '@domain/auth/usecases/login.usecase.ts';
@@ -17,6 +22,11 @@ export interface TransactionDependencies {
   createTransactionUseCase: CreateTransactionUseCase;
 }
 
+export interface CategoryDependencies {
+  getCategoryUseCase: GetCategoryUseCase;
+  createCategoryUseCase: CreateCategoryUseCase;
+}
+
 export interface AuthDependencies {
   loginUseCase: LoginUseCase;
   registerUseCase: RegisterUseCase;
@@ -27,6 +37,7 @@ export interface AuthDependencies {
 
 export interface AppDependencies {
   transactions: TransactionDependencies;
+  categories: CategoryDependencies;
   auth: AuthDependencies;
 }
 
@@ -36,6 +47,12 @@ export function createAppDependencies(): AppDependencies {
   const transactionRepository = new TransactionRepository(transactionApi);
   const getTransactionsUseCase = new GetTransactionsUseCase(transactionRepository);
   const createTransactionUseCase = new CreateTransactionUseCase(transactionRepository);
+
+  // Categories wiring
+  const categoryApi = new CategoryApi();
+  const categoryRepository = new CategoryRepository(categoryApi);
+  const getCategoryUseCase = new GetCategoryUseCase(categoryRepository);
+  const createCategoryUseCase = new CreateCategoryUseCase(categoryRepository);
 
   // Auth wiring
   const authApi = new AuthApi();
@@ -50,6 +67,10 @@ export function createAppDependencies(): AppDependencies {
     transactions: {
       getTransactionsUseCase,
       createTransactionUseCase,
+    },
+    categories: {
+      getCategoryUseCase,
+      createCategoryUseCase,
     },
     auth: {
       loginUseCase,
@@ -87,6 +108,14 @@ export const useTransactionUseCases = (): TransactionDependencies => {
     throw new Error('useTransactionUseCases must be used within CompositionRootProvider');
   }
   return context.transactions;
+};
+
+export const useCategoryUseCases = (): CategoryDependencies => {
+  const context = useContext(AppDependenciesContext);
+  if (!context) {
+    throw new Error('useCategoryUseCases must be used within CompositionRootProvider');
+  }
+  return context.categories;
 };
 
 export const useAuthUseCases = (): AuthDependencies => {

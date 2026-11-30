@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Transaction, CreateTransactionParams } from '@domain/transactions/models/transaction.model.ts';
 import { TransactionType } from 'shared';
 import { useTransactionUseCases } from '@/CompositionRoot.tsx';
+import { useCategories } from '@presentation/hooks/categories/useCategories.ts';
 
 export interface UseCreateTransactionModalProps {
   isOpen: boolean;
@@ -17,6 +18,7 @@ export function useCreateTransactionModal({
   const { t, i18n } = useTranslation();
   const isEn = i18n.language?.startsWith('en');
   const { createTransactionUseCase } = useTransactionUseCases();
+  const { categories, isLoading: isLoadingCategories } = useCategories();
 
   const todayStr = new Date().toISOString().split('T')[0];
 
@@ -24,6 +26,7 @@ export function useCreateTransactionModal({
   const [amount, setAmount] = useState('');
   const [type, setType] = useState<TransactionType>(TransactionType.EXPENSE);
   const [date, setDate] = useState(todayStr);
+  const [categoryId, setCategoryId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,6 +35,7 @@ export function useCreateTransactionModal({
     setAmount('');
     setType(TransactionType.EXPENSE);
     setDate(todayStr);
+    setCategoryId('');
     setError(null);
   };
 
@@ -53,12 +57,17 @@ export function useCreateTransactionModal({
       setError(isEn ? 'Amount must be greater than 0' : 'Le montant doit être supérieur à 0');
       return;
     }
+    if (!categoryId.trim()) {
+      setError(isEn ? 'Category is required' : 'La catégorie est obligatoire');
+      return;
+    }
 
     const params: CreateTransactionParams = {
       name: name.trim(),
       amount: Math.round(parsedAmount * 100) / 100,
       type,
       transactionDate: new Date(date),
+      categoryId: categoryId.trim(),
     };
 
     setIsSubmitting(true);
@@ -67,9 +76,10 @@ export function useCreateTransactionModal({
       resetForm();
       onSuccess?.(created);
       onClose();
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : '';
       setError(
-        err.message ||
+        message ||
           (isEn ? 'Failed to create transaction' : 'Échec de la création de la transaction')
       );
     } finally {
@@ -88,6 +98,10 @@ export function useCreateTransactionModal({
     setType,
     date,
     setDate,
+    categoryId,
+    setCategoryId,
+    categories,
+    isLoadingCategories,
     isSubmitting,
     error,
     handleSubmit,

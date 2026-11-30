@@ -29,7 +29,12 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction })
   return (
     <li className="flex justify-between items-center bg-base-200 p-4 rounded-box border border-base-content/5 hover:border-base-content/20 transition-colors">
       <div className="flex flex-col gap-0.5">
-        <span className="font-semibold text-lg text-base-content">{transaction.name}</span>
+        <div className="flex items-center gap-2">
+          <span className="font-semibold text-lg text-base-content">{transaction.name}</span>
+          {transaction.category && (
+            <span className="badge badge-outline badge-sm">{transaction.category}</span>
+          )}
+        </div>
         <span className="text-xs text-base-content/60">{formattedDate}</span>
       </div>
       <div

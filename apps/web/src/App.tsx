@@ -5,6 +5,7 @@ import { CompositionRootProvider } from '@/CompositionRoot.tsx';
 import { LoginPage, RegisterPage } from '@presentation/pages/auth/Auth.tsx';
 import { HomePage } from '@presentation/pages/Home.tsx';
 import { TransactionListPage } from '@presentation/pages/transactions/TransactionListPage.tsx';
+import { CategoryListPage } from '@presentation/pages/categories/CategoryListPage.tsx';
 import { SavingsPage } from '@presentation/pages/Savings.tsx';
 import { ProfilePage } from '@presentation/pages/auth/ProfilePage.tsx';
 import { AppLayout } from '@presentation/components/AppLayout.tsx';
@@ -45,6 +46,7 @@ export default function App() {
             >
               <Route path="/" element={<HomePage />} />
               <Route path="/transactions" element={<TransactionListPage />} />
+              <Route path="/categories" element={<CategoryListPage />} />
               <Route path="/savings" element={<SavingsPage />} />
               <Route path="/profile" element={<ProfilePage />} />
             </Route>

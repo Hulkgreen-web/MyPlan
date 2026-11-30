@@ -108,7 +108,7 @@ const tasks = new Listr([
               await checkTcpConnection(svc.host, svc.port);
             } catch (err) {
               ctx.hadError = true; // On marque l'erreur dans le contexte global
-              throw new Error(`${svc.name} est inaccessible sur le port ${svc.port}.`);
+              throw new Error(`${svc.name} est inaccessible sur le port ${svc.port}.`, { cause: err });
             }
           },
         })),
